@@ -1,0 +1,165 @@
+/* Vista previa con Hero B: oculta el Hero A y su preloader; el header del sitio aparece cuando el preloader del Hero B se abre. */
+html.hero-b .hero,
+html.hero-b .preloader { display: none !important; }
+/* De momento, sin navbar con el Hero B solo en desktop/laptop; en mobile se mantiene (menú hamburguesa) */
+@media (min-width: 1024px) { html.hero-b .site-header { display: none !important; } }
+html.hero-b .site-header { position: absolute; z-index: 70; transition: opacity .5s ease .2s; }
+html.hero-b:not(.hero-b-ready) .site-header { opacity: 0; pointer-events: none; }
+/* Mobile con Hero B: navbar plano (logo del Hero B a la izquierda + hamburguesa blanca sin fondo) */
+@media (max-width: 1023.98px) {
+  html.hero-b .site-header { block-size: 72px; padding-inline: 20px 10px; }
+  html.hero-b .site-header__adopt { display: none; }
+  html.hero-b .site-header__menu-toggle { margin-inline-start: auto; background: transparent; border: 0; box-shadow: none; color: #fff; }
+  html.hero-b .site-header__menu-toggle .icon-btn__glyph { filter: brightness(0) invert(1); }
+}
+
+/* CTA "dorado con sello" (del Hero B), activo con html.cta-seal en cualquier hero. Aplicado a los CTA del sitio (.btn--seal-gold / .btn--seal-blue o los CTA principales en modo Hero B) */
+@keyframes seal-spin { to { rotate: 360deg; } }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn) {
+  position: relative; overflow: visible; isolation: isolate;
+  border: 0; border-radius: 4px;
+  font-family: var(--font-display); font-weight: 400; text-transform: uppercase; letter-spacing: -0.01em;
+  transition: transform .35s cubic-bezier(.34,1.5,.64,1);
+}
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn) :is(.btn__icon, .store__plus) { display: none; }
+/* Dorado */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta) {
+  background: linear-gradient(160deg, #FFF0B3 0%, #F7CF5A 22%, #D9A21F 48%, #F9D86A 70%, #B8860B 100%);
+  color: #00326E; text-shadow: 0 1px 0 rgb(255 240 190 / .6);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .8), inset 0 -2px 0 rgb(120 75 0 / .35), inset 0 0 0 1px rgb(150 100 10 / .45), 0 10px 22px rgb(60 35 0 / .22);
+}
+/* Azul */
+html.cta-seal :is(.cta-blue-retired) {
+  background: linear-gradient(160deg, #2A66B0 0%, #00408C 42%, #00326E 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .35), inset 0 -2px 0 rgb(0 20 50 / .35), inset 0 0 0 1px rgb(0 30 70 / .5), 0 10px 22px rgb(0 30 70 / .22);
+}
+/* Sello: estrella giratoria (::after) + flecha fija (::before) en la esquina superior derecha */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn)::after,
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn)::before {
+  content: ""; position: absolute; inset: auto; right: -0.85em; top: -1em; left: auto; bottom: auto;
+  inline-size: 2.15em; block-size: 2.15em; pointer-events: none; opacity: 1; transform: none;
+  background-repeat: no-repeat; background-position: center;
+}
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn)::after { z-index: 1; background-size: 100% 100%; animation: seal-spin 12s linear infinite; }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn)::before { z-index: 2; background-size: 42% 42%; transition: translate .35s cubic-bezier(.34,1.5,.64,1); }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta)::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20200%20200'%3E%3Cpath%20d%3D'M100.0%200.0L116.4%2017.6L138.3%207.6L146.7%2030.2L170.7%2029.3L169.8%2053.3L192.4%2061.7L182.4%2083.6L200.0%20100.0L182.4%20116.4L192.4%20138.3L169.8%20146.7L170.7%20170.7L146.7%20169.8L138.3%20192.4L116.4%20182.4L100.0%20200.0L83.6%20182.4L61.7%20192.4L53.3%20169.8L29.3%20170.7L30.2%20146.7L7.6%20138.3L17.6%20116.4L0.0%20100.0L17.6%2083.6L7.6%2061.7L30.2%2053.3L29.3%2029.3L53.3%2030.2L61.7%207.6L83.6%2017.6Z'%20fill%3D'%2300326E'%2F%3E%3C%2Fsvg%3E"); }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M7%2017L17%207M9%207h8v8'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'2.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
+html.cta-seal :is(.cta-blue-retired)::after { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20200%20200'%3E%3Cpath%20d%3D'M100.0%200.0L116.4%2017.6L138.3%207.6L146.7%2030.2L170.7%2029.3L169.8%2053.3L192.4%2061.7L182.4%2083.6L200.0%20100.0L182.4%20116.4L192.4%20138.3L169.8%20146.7L170.7%20170.7L146.7%20169.8L138.3%20192.4L116.4%20182.4L100.0%20200.0L83.6%20182.4L61.7%20192.4L53.3%20169.8L29.3%20170.7L30.2%20146.7L7.6%20138.3L17.6%20116.4L0.0%20100.0L17.6%2083.6L7.6%2061.7L30.2%2053.3L29.3%2029.3L53.3%2030.2L61.7%207.6L83.6%2017.6Z'%20fill%3D'%23F5C853'%2F%3E%3C%2Fsvg%3E"); }
+html.cta-seal :is(.cta-blue-retired)::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M7%2017L17%207M9%207h8v8'%20fill%3D'none'%20stroke%3D'%2300326E'%20stroke-width%3D'2.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn):is(:hover, :focus-visible) { transform: scale(1.04); }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn):is(:hover, :focus-visible)::before { translate: 2px -2px; }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn):is(:hover, :focus-visible)::after { animation-duration: 5s; }
+@media (prefers-reduced-motion: reduce) { html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn)::after { animation: none; } }
+/* Neutraliza el hover genérico de .btn (escala + giro + padding + color) para que solo actúe el del sello */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta, .menu__cta, .store__more-btn):is(:hover, :focus-visible, :active) { rotate: none; scale: none; padding-inline-end: var(--btn-pad-x, 1.375rem); }
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .hero__cta):hover { color: #00326E; }
+html.cta-seal .store__more-btn:is(:hover, :focus-visible, :active) { padding-inline-end: calc(var(--btn-pad-x, 1.375rem) - 1px); }
+html.cta-seal :is(.cta-blue-retired):hover { color: #fff; }
+
+/* Etapas de vida: mismo CTA con sello, en el color de cada etapa (--stage-*). Sello blanco con flecha del color de la etapa. */
+html.cta-seal .stage__cta.btn--stage {
+  position: relative; overflow: visible; isolation: isolate;
+  border: 0; border-radius: 4px;
+  font-family: var(--font-display); font-weight: 400; letter-spacing: -0.01em;
+  background-color: var(--stage-600);
+  background-image: linear-gradient(160deg, rgb(255 255 255 / .28) 0%, rgb(255 255 255 / .06) 45%, rgb(0 0 0 / .12) 100%);
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .4), inset 0 -2px 0 rgb(0 0 0 / .18), 0 10px 22px rgb(0 0 0 / .16);
+  transition: background-color var(--stage-swap-color, .4s) ease, transform .35s cubic-bezier(.34,1.5,.64,1);
+}
+html.cta-seal .stage__cta.btn--stage::after,
+html.cta-seal .stage__cta.btn--stage::before {
+  content: ""; position: absolute; right: -0.85em; top: -1em; inline-size: 2.15em; block-size: 2.15em; pointer-events: none;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: center; mask-position: center;
+}
+html.cta-seal .stage__cta.btn--stage::after { z-index: 1; background: #fff; -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20200%20200'%3E%3Cpath%20d%3D'M100.0%200.0L116.4%2017.6L138.3%207.6L146.7%2030.2L170.7%2029.3L169.8%2053.3L192.4%2061.7L182.4%2083.6L200.0%20100.0L182.4%20116.4L192.4%20138.3L169.8%20146.7L170.7%20170.7L146.7%20169.8L138.3%20192.4L116.4%20182.4L100.0%20200.0L83.6%20182.4L61.7%20192.4L53.3%20169.8L29.3%20170.7L30.2%20146.7L7.6%20138.3L17.6%20116.4L0.0%20100.0L17.6%2083.6L7.6%2061.7L30.2%2053.3L29.3%2029.3L53.3%2030.2L61.7%207.6L83.6%2017.6Z'%20fill%3D'%23000'%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20200%20200'%3E%3Cpath%20d%3D'M100.0%200.0L116.4%2017.6L138.3%207.6L146.7%2030.2L170.7%2029.3L169.8%2053.3L192.4%2061.7L182.4%2083.6L200.0%20100.0L182.4%20116.4L192.4%20138.3L169.8%20146.7L170.7%20170.7L146.7%20169.8L138.3%20192.4L116.4%20182.4L100.0%20200.0L83.6%20182.4L61.7%20192.4L53.3%20169.8L29.3%20170.7L30.2%20146.7L7.6%20138.3L17.6%20116.4L0.0%20100.0L17.6%2083.6L7.6%2061.7L30.2%2053.3L29.3%2029.3L53.3%2030.2L61.7%207.6L83.6%2017.6Z'%20fill%3D'%23000'%2F%3E%3C%2Fsvg%3E"); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; animation: seal-spin 12s linear infinite; filter: drop-shadow(0 3px 6px rgb(0 0 0 / .15)); }
+html.cta-seal .stage__cta.btn--stage::before { z-index: 2; background: var(--stage-600); -webkit-mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M7%2017L17%207M9%207h8v8'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'2.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); mask-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2024%2024'%3E%3Cpath%20d%3D'M7%2017L17%207M9%207h8v8'%20fill%3D'none'%20stroke%3D'%23000'%20stroke-width%3D'2.8'%20stroke-linecap%3D'round'%20stroke-linejoin%3D'round'%2F%3E%3C%2Fsvg%3E"); -webkit-mask-size: 42% 42%; mask-size: 42% 42%; transition: translate .35s cubic-bezier(.34,1.5,.64,1), background-color var(--stage-swap-color, .4s) ease; }
+html.cta-seal .stage__cta.btn--stage:is(:hover, :focus-visible, :active) { rotate: none; scale: none; padding-inline-end: var(--btn-pad-x, 1.375rem); color: #fff; transform: scale(1.04); }
+html.cta-seal .stage__cta.btn--stage:is(:hover, :focus-visible)::before { translate: 2px -2px; }
+html.cta-seal .stage__cta.btn--stage:is(:hover, :focus-visible)::after { animation-duration: 5s; }
+@media (prefers-reduced-motion: reduce) { html.cta-seal .stage__cta.btn--stage::after { animation: none; } }
+
+/* Hero A con el CTA dorado: sin el glow ni el borde blanco del botón original */
+html.cta-seal .hero__cta { filter: none; outline: 0; }
+/* Barra de beneficios del Hero B en mobile: sin líneas ni peces, los 3 beneficios repartidos a todo el ancho */
+@media (max-width: 600px) {
+  .benefits-b > div > span[aria-hidden="true"], .benefits-b > div > .icon { display: none !important; }
+  .benefits-b__list { flex: 1 1 auto !important; min-width: 0; gap: 8px !important; padding: 0 12px !important; }
+  .benefits-b__item { flex: 1 1 0 !important; min-width: 0; }
+  .benefits-b__item p { font-size: 13px !important; text-wrap: balance; }
+}
+
+
+/* Un solo CTA: mismo tamaño que el del Hero (v2: 23px de texto y 14×20 de padding en 1440, escala con el ancho). Etapas de vida conserva su color. */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage) {
+  --btn-h: auto;
+  --btn-pad-y: var(--cta-pad-y, clamp(0.75rem, 0.97vw, 1.125rem));
+  --btn-pad-x: var(--cta-pad-x, clamp(1rem, 1.39vw, 1.625rem));
+  --btn-fs: var(--cta-fs, clamp(0.9375rem, 1.6vw, 1.75rem)); /* --cta-*: medidas reales del CTA del Hero (cta-sync.js) */
+  --btn-ls: 0;
+  min-block-size: 0; font-size: var(--btn-fs); letter-spacing: 0; inline-size: auto;
+  padding-block: var(--btn-pad-y); padding-inline: var(--btn-pad-x); line-height: 1;
+}
+html.cta-seal .menu__cta { inline-size: calc(100% - var(--space-md)); justify-content: center; }
+
+/* CTA fijo en desktop: 23px de texto y 14×20 de padding, igual al CTA del Hero (medida de diseño) */
+@media (min-width: 48em) {
+  html.cta-seal :is(.food__cta, .adopt__cta, .store__more-btn, .stage__cta.btn--stage) {
+    --btn-fs: 23px; --btn-pad-y: 14px; --btn-pad-x: 20px;
+    font-size: 23px; padding-block: 14px; padding-inline: 20px;
+  }
+}
+
+/* El CTA del Hero NO escala con el escenario: tamaño fijo de diseño (23px desktop) y es la referencia del resto */
+[data-a="cta"] { scale: calc(1 / var(--s, 1)); transform-origin: 50% 0; }
+
+/* Sello idéntico al del Hero en todos los CTA: estrella 40px, flecha 15px, esquina -17/-21px */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage)::after,
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage)::before {
+  inline-size: 40px; block-size: 40px; right: -17px; top: -21px;
+}
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn)::before { background-size: 15px 15px; }
+html.cta-seal .stage__cta.btn--stage::before { -webkit-mask-size: 15px 15px; mask-size: 15px 15px; }
+
+/* Mismo botón en todo el sitio (referencia: CTA del Hero). Solo cambia el color en Etapas de vida */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage) {
+  text-transform: uppercase; letter-spacing: 0.04em; line-height: 1; white-space: nowrap; border-radius: 4px; font-weight: 400;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 0 rgba(120,75,0,.35), inset 0 0 0 1px rgba(150,100,10,.45), 0 4px 10px rgba(60,35,0,.16);
+}
+html.cta-seal .stage__cta.btn--stage {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .45), inset 0 -2px 0 rgb(0 0 0 / .2), inset 0 0 0 1px rgb(0 0 0 / .18), 0 4px 10px rgb(0 0 0 / .16);
+}
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage)::after { filter: none; }
+
+/* UN SOLO CTA — medidas fijas idénticas al botón del Hero (mobile: 20px, 14×18 · desktop: 23px, 14×20) */
+html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage) {
+  --btn-h: auto; min-block-size: 0; line-height: 1; letter-spacing: 0.04em;
+}
+@media (max-width: 47.99em) {
+  html.cta-seal :is(.food__cta, .adopt__cta, .menu__cta, .store__more-btn, .stage__cta.btn--stage) {
+    --btn-fs: 20px; --btn-pad-y: 14px; --btn-pad-x: 18px;
+    font-size: 20px; padding-block: 14px; padding-inline: 18px;
+  }
+}
+
+/* Hero mobile: contraste del texto blanco sobre el piso celeste (sombra suave, casi imperceptible) */
+[data-stage="m"] h1, [data-stage="m"] ul[aria-label="Beneficios"] span { text-shadow: 0 1px 2px rgb(0 40 90 / .45), 0 0 14px rgb(0 50 110 / .35); }
+[data-stage="m"] ul[aria-label="Beneficios"] img { filter: drop-shadow(0 1px 2px rgb(0 40 90 / .4)); }
+
+/* Hero mobile: grupo de productos (podios + bolsas) un poco más arriba */
+[data-stage="m"] [data-a="scene"] { margin-block-start: -34px; }
+
+/* Hero mobile: sin "Dónde comprar"; frase y beneficios suben para dejar aire abajo */
+[data-stage="m"] ul[aria-label="Beneficios"] { margin-block-start: 0; }
+[data-stage="m"] h1 { margin-block-start: -14px; }
+
+/* Mobile: "Dónde comprar" se quita solo del menú hamburguesa; el CTA del Hero se mantiene */
+@media (max-width: 47.99em) { .menu__cta { display: none !important; } }
+
+/* Hero mobile: logo, franjas y grupo de productos suben juntos para ganar aire vertical */
+[data-stage="m"] :is([data-a="floor"], [data-a="halo"], [data-a="st-l"], [data-a="st-r"], [data-a="st-1"], [data-a="st-2"], [data-a="logo"], [data-a="group"]) { margin-block-start: -36px; }
+
+/* Hero mobile: tres grupos más diferenciados (productos · título + CTA · beneficios) */
+[data-stage="m"] :is([data-a="t1"], [data-a="t2"], [data-a="cta"]) { margin-block-start: -6px; }
+[data-stage="m"] ul[aria-label="Beneficios"] { margin-block-start: 10px; }

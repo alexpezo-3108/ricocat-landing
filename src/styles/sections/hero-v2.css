@@ -1,0 +1,22 @@
+/* Hero v2: con este hero se ocultan el Hero A, su preloader y el header del sitio (el Hero v2 trae su propio nav). */
+html.hero-v2 .hero,
+html.hero-v2 .preloader,
+html.hero-v2 .site-header { display: none !important; }
+#hero-v2 { font-family: 'Barlow', sans-serif; }
+#hero-v2 a { color: #fff; }
+#hero-v2 h1, #hero-v2 h1 * { font-family: 'A2 Beckett', 'Barlow Condensed', sans-serif !important; font-weight: 300 !important; }
+#hero-v2 img { max-width: none; }
+/* Un escenario por tamaño (mismo corte que la lógica: 768px) */
+#hero-v2 [data-stage="m"] { display: none; }
+@media (max-width: 767.98px) {
+  #hero-v2 [data-stage="d"] { display: none; }
+  #hero-v2 [data-stage="m"] { display: block; }
+}
+/* Hasta que las imágenes estén decodificadas, el escenario espera (la entrada arranca con todo listo) */
+#hero-v2[data-wait] [data-stage] { visibility: hidden; }
+@keyframes h2-spin { to { rotate: 360deg; } }
+@media (prefers-reduced-motion: reduce) { #hero-v2 svg { animation: none !important; } }
+#hero-v2 .v2h0:hover { transform: scale(1.04) !important; }
+#hero-v2 .v2h1:hover { color: #E5FAFC !important; background-size: 100% 1.5px !important; }
+#hero-v2 .v2f2:focus-visible { background-size: 100% 1.5px !important; }
+#hero-v2 .v2h3:hover { transform: translateY(-2px) !important; }

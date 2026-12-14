@@ -1,0 +1,31 @@
+---
+import { PORTFOLIO, VARIANTS } from '../../data/portfolio.js';
+import '../../styles/sections/products-rail.css';
+---
+<section id="productos" class="prail" aria-labelledby="prail-title" data-prail>
+  <div class="prail__sticky">
+    <h2 id="prail-title" class="prail__title" data-prail-title>Productos</h2>
+    <div class="prail__stripes" data-prail-stripes aria-hidden="true"><span></span><span></span><span></span></div>
+    <ul class="prail__track" data-prail-track role="list">
+      {PORTFOLIO.map((p) => (
+        <li class="prail__card" data-prail-card data-id={p.id} data-color={p.color} data-kind={p.kind}>
+          <div class="prail__media">
+            <span class="prail__halo" aria-hidden="true"></span>
+            {p.below && <img class="prail__food prail__food--below" src={p.below} alt="" aria-hidden="true" width="400" height="400" loading="lazy" decoding="async" />}
+            <img class="prail__product" src={p.img} alt={`Ricocat ${p.name}`} loading="lazy" decoding="async" />
+            <img class="prail__food prail__food--top" src={p.top} alt="" aria-hidden="true" width="400" height="400" loading="lazy" decoding="async" />
+          </div>
+          <span class="prail__tag">{VARIANTS[p.id] ? `Alimento húmedo · ${VARIANTS[p.id].length} sabores` : p.tag}</span>
+          <h3 class="prail__name">{p.name}</h3>
+          <p class="prail__desc">{p.desc}</p>
+          <button type="button" class="btn btn--dark prail__buy" data-prail-buy aria-label={`Comprar Ricocat ${p.name}`}>Comprar</button>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { initProductsRail } from '../../scripts/products-rail.js';
+  initProductsRail();
+</script>

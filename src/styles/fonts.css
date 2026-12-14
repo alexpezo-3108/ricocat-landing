@@ -1,0 +1,6 @@
+/* Títulos: A2-Type Beckett. Cambia --font-title en un solo lugar. */
+@font-face { font-family: "A2 Beckett"; src: url("../assets/fonts/a2-beckett-regular.otf") format("opentype"); font-weight: 400 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "A2 Beckett"; src: url("../assets/fonts/a2-beckett-light.otf") format("opentype"); font-weight: 100 300; font-style: normal; font-display: swap; }
+:root { --font-title: "A2 Beckett", "Barlow Condensed", "Arial Narrow", sans-serif; }
+/* :not(#_) sube la especificidad para ganar a las clases de cada sección sin usar !important */
+:is(h1, h2, h3):not(#_), :is(h1, h2, h3):not(#_) *:not(svg, svg *) { font-family: var(--font-title); font-weight: 400; }

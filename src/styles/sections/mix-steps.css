@@ -1,0 +1,116 @@
+/* 04 · Mix en 5 pasos: panel dentro del escenario del plato. JS: --mix-out (salida del plato), --mix-in (entrada del panel), --mix-p (0→5 pasos), --mix-shift (mobile) */
+.mixs { display: none; }
+.types--live .types__moment--mix { display: none; }
+.types--live .types__plate { translate: 0 calc(var(--mix-out, 0) * -125svh); rotate: calc(var(--mix-out, 0) * -14deg); }
+
+.types--live .mixs {
+  --navy: #00326E; --yellow: #FFC20E; --cyan: #9FF1FA;
+  display: flex; flex-direction: column; align-items: center;
+  position: absolute; inset: 0; z-index: 6; pointer-events: none;
+  padding: clamp(5rem, 11vh, 8rem) clamp(1.25rem, 6vw, 7rem) 2rem;
+  opacity: var(--mix-in, 0);
+  translate: 0 calc((1 - var(--mix-in, 0)) * 80px);
+  color: #fff; text-align: center;
+}
+.mixs__title {
+  margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 0.95; letter-spacing: 0.01em; color: #fff;
+}
+.mixs__title span { color: var(--cyan); }
+.mixs__sub { margin: 1.1rem 0 0; font-family: var(--font-body); font-size: clamp(1rem, 1.25vw, 1.25rem); color: rgb(255 255 255 / .85); }
+.mixs__track { position: relative; inline-size: 100%; max-inline-size: 78rem; margin-block-start: clamp(2rem, 6vh, 4.5rem); }
+.mixs__list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 2rem); }
+.mixs__step {
+  --s: clamp(0, calc((var(--mix-p, 0) - var(--i) + 0.35) * 1.8), 1);
+  display: grid; justify-items: center; align-content: start; gap: 0;
+}
+.mixs__media {
+  position: relative; inline-size: 100%; aspect-ratio: 1 / 0.82; display: grid; place-items: center;
+  background: radial-gradient(closest-side, rgb(80 140 200 / .32), transparent 75%);
+  opacity: var(--s); scale: calc(0.6 + 0.4 * var(--s)); translate: 0 calc((1 - var(--s)) * 40px);
+}
+.mixs__img { max-inline-size: 78%; max-block-size: 100%; object-fit: contain; filter: drop-shadow(0 10px 14px rgb(0 15 40 / .35)); }
+.mixs__img--lata { position: absolute; inline-size: 26%; right: 4%; bottom: 2%; max-inline-size: none; }
+.mixs__img--gato { max-inline-size: 86%; translate: 0 12%; }
+.mixs__img--reloj { position: absolute; inline-size: 22%; right: 8%; top: 4%; animation: mixs-tick 3s ease-in-out infinite; }
+@keyframes mixs-tick { 50% { rotate: 8deg; } }
+.mixs__num {
+  position: relative; z-index: 1; display: grid; place-items: center;
+  inline-size: 3rem; block-size: 3rem; margin-block-start: 2.2rem; border-radius: 50%;
+  background: var(--yellow); color: var(--navy);
+  font-family: var(--font-display); font-size: 1.5rem; line-height: 1;
+  scale: var(--s); box-shadow: 0 0 0 6px rgb(255 194 14 / calc(.18 * var(--s)));
+}
+.mixs__copy { margin-block-start: 1.1rem; opacity: var(--s); translate: 0 calc((1 - var(--s)) * 18px); max-inline-size: 16rem; }
+.mixs__step-title { margin: 0; font-family: var(--font-display); text-transform: uppercase; font-size: clamp(1.125rem, 1.6vw, 1.5rem); line-height: 1.1; color: #fff; text-wrap: balance; }
+.mixs__step-text { margin: .7rem 0 0; font-family: var(--font-body); font-size: clamp(.875rem, 1vw, 1rem); line-height: 1.5; color: rgb(255 255 255 / .82); text-wrap: pretty; }
+/* Riel: línea guionada entre números + relleno amarillo que avanza con los pasos */
+.mixs__rail { position: absolute; inset-inline: 10%; inset-block-start: calc(var(--rail-top, 0px)); block-size: 2px; pointer-events: none;
+  background: repeating-linear-gradient(90deg, rgb(255 255 255 / .45) 0 6px, transparent 6px 12px); }
+.mixs__fill { position: absolute; inset: 0; background: var(--yellow); transform-origin: left center; scale: clamp(0, calc((var(--mix-p, 0) - 0.4) / 4), 1) 1; }
+@media (min-width: 48em) {
+  .mixs__rail { inset-block-start: calc((100% - 0px) * 0 + (78rem / 5 * 0.82) + 2.2rem + 1.5rem); }
+  .mixs__track { --col: calc((min(100vw - 2 * clamp(1.25rem, 6vw, 7rem), 78rem) - 4 * clamp(.75rem, 2vw, 2rem)) / 5); }
+  .mixs__rail { inset-block-start: calc(var(--col) * 0.82 + 2.2rem + 1.5rem - 1px); }
+}
+/* Mobile: lista vertical; el panel se desplaza para mostrar los pasos siguientes */
+@media (max-width: 47.99em) {
+  .types--live .mixs { padding: 4.5rem 1.25rem 1.5rem; overflow: hidden; }
+  .mixs__title { font-size: 2.4rem; }
+  .mixs__sub { font-size: .95rem; margin-block-start: .7rem; }
+  .mixs__track { margin-block-start: 1.75rem; translate: 0 var(--mix-shift, 0px); }
+  .mixs__list { grid-template-columns: 1fr; gap: 1.5rem; }
+  .mixs__step { grid-template-columns: 38% 1fr; grid-template-rows: auto 1fr; column-gap: 1rem; justify-items: start; text-align: start; }
+  .mixs__media { grid-row: 1 / 3; aspect-ratio: 1 / 0.8; }
+  .mixs__num { margin: 0; inline-size: 2.6rem; block-size: 2.6rem; font-size: 1.3rem; }
+  .mixs__copy { margin-block-start: .6rem; }
+  .mixs__step-title { font-size: 1.25rem; }
+  .mixs__step-text { font-size: .9rem; }
+  .mixs__rail { inset-inline: auto; inset-inline-start: -.75rem; inset-block: 0; inline-size: 3px; block-size: auto; background: rgb(255 255 255 / .18); border-radius: 3px; }
+  .mixs__fill { transform-origin: center top; scale: 1 clamp(0, calc(var(--mix-p, 0) / 4.6), 1); border-radius: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .types--live .mixs, .mixs__step { --s: 1; }
+  .mixs__img--reloj { animation: none; }
+}
+
+.mixs__list, .mixs__step, .mixs__copy { min-inline-size: 0; }
+@media (max-width: 47.99em) {
+  .mixs__head { position: relative; z-index: 2; inline-size: calc(100% + 2.5rem); margin-inline: -1.25rem; margin-block-start: -4.5rem; padding: 4.5rem 1.25rem 1.25rem;
+    background: linear-gradient(180deg, #00326E 0 82%, rgb(0 50 110 / 0) 100%); }
+  .mixs__track { position: relative; z-index: 1; margin-block-start: .5rem; }
+  .mixs__rail { inline-size: 2px; inset-inline-start: -.6rem; }
+  .mixs__copy { max-inline-size: none; padding-inline-end: .25rem; }
+}
+
+@media (max-width: 47.99em) {
+  /* Más aire bajo el título: zona sólida + degradado largo que oculta los pasos que suben */
+  .mixs__head { padding-block-end: 4.5rem; margin-block-end: -3rem;
+    background: linear-gradient(180deg, #00326E 0 62%, rgb(0 50 110 / .85) 78%, rgb(0 50 110 / 0) 100%); }
+  .mixs__track { margin-block-start: 0; }
+}
+
+/* El paso 1 se ve completo desde que entra el panel; el degradado del título no lo tapa */
+.mixs__step[style*="--i: 0"] { --s: 1; }
+@media (max-width: 47.99em) {
+  .mixs__head { margin-block-end: -1rem; padding-block-end: 3rem; }
+  .mixs__track { padding-block-start: 1.75rem; }
+}
+
+@media (max-width: 47.99em) { .mixs__step { align-items: center; } .mixs__media { align-self: center; } }
+
+@media (max-width: 47.99em) {
+  .mixs__step { column-gap: 1.5rem; }
+  .mixs__track { padding-block-start: 3rem; }
+}
+
+@media (max-width: 47.99em) {
+  .mixs__list { gap: 2.5rem; }
+  .mixs__num { inline-size: 2.1rem; block-size: 2.1rem; font-size: 1.05rem; box-shadow: 0 0 0 4px rgb(255 194 14 / calc(.18 * var(--s))); }
+  /* Más aire bajo el título fijo antes de que pasen los pasos */
+  .mixs__head { padding-block-end: 4.5rem; margin-block-end: -1.5rem;
+    background: linear-gradient(180deg, #00326E 0 72%, rgb(0 50 110 / .8) 86%, rgb(0 50 110 / 0) 100%); }
+  .mixs__track { padding-block-start: 3.25rem; }
+}
+
+@media (max-width: 47.99em) { .mixs__num { inline-size: 1.75rem; block-size: 1.75rem; font-size: .9rem; box-shadow: 0 0 0 3px rgb(255 194 14 / calc(.18 * var(--s))); } }

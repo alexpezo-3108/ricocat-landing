@@ -1,0 +1,310 @@
+/* Productos: carrusel horizontal ligado al scroll (sticky). Escala con --cw (ancho de card). */
+.prail {
+  --cw: clamp(15rem, 25vw, 25rem);           /* 360px a 1440 */
+  --gap: clamp(0.75rem, 1.1vw, 1.25rem);
+  --media-h: calc(var(--cw) * 0.95);
+  --floor: 68%;                               /* línea de apoyo de los productos (alto del sticky) */
+  --navy: var(--color-navy-900); /* = fondo de la sección del plato */
+  --active-scale: 1.08;
+  --tag-rosa: #F39BB7; --tag-azul: #1E4BB4; --tag-morado: #6B3FA0; --tag-naranja: #EE7623; --tag-guinda: #A3263B; --tag-marron: #8A5A3C;
+  position: relative;
+  background: var(--color-mist);
+}
+.prail__sticky {
+  position: sticky; inset-block-start: 0;
+  block-size: 100vh; block-size: 100svh;
+  overflow: hidden; overflow: clip;
+}
+.prail__title {
+  isolation: isolate;
+  position: absolute; inset-inline: 0; inset-block-start: 0.5%;
+  margin: 0;
+  font-family: var(--font-title); font-weight: 400;
+  font-size: min(clamp(6rem, 31.5vw, 44rem), 46svh); line-height: 0.86; letter-spacing: -0.01em;
+  text-align: center; text-transform: uppercase; white-space: nowrap;
+  background: linear-gradient(180deg, rgb(14 47 107 / 0.32) 0%, rgb(14 47 107 / 0) 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  will-change: transform;
+}
+.prail__stripes {
+  position: absolute; inset-block: 0; inset-inline-start: 0;
+  inline-size: max(241vw, 3472px);
+  will-change: transform;
+}
+.prail__stripes span { position: absolute; inset-inline: 0; }
+.prail__stripes span:nth-child(1) { inset-block-start: calc(var(--floor) - 19%); block-size: 2.4%; background: linear-gradient(180deg, rgb(14 47 107 / 0.37), rgb(14 47 107 / 0.53)); }
+.prail__stripes span:nth-child(2) { inset-block-start: calc(var(--floor) - 14.6%); block-size: 2.4%; background: linear-gradient(180deg, rgb(14 47 107 / 0.68), rgb(14 47 107 / 0.84)); }
+.prail__stripes span:nth-child(3) { inset-block-start: calc(var(--floor) - 10.4%); inset-block-end: 0; background: var(--navy); }
+.prail__track {
+  position: absolute; inset-inline-start: 0; inset-block-start: calc(var(--floor) - var(--media-h));
+  display: flex; gap: var(--gap);
+  margin: 0; padding: 0 clamp(1rem, 3.6vw, 4rem);
+  list-style: none;
+  will-change: transform;
+  touch-action: pan-y;
+}
+.prail__card { flex: none; inline-size: var(--cw); display: flex; flex-direction: column; align-items: center; }
+.prail__media { position: relative; inline-size: 100%; block-size: var(--media-h); }
+.prail__halo {
+  position: absolute; inset-inline-start: 50%; inset-block-end: -6%;
+  inline-size: 115%; aspect-ratio: 1;
+  translate: -50% 0;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.9), rgb(229 251 253 / 0.55) 45%, rgb(229 251 253 / 0) 100%);
+  opacity: 0.32; scale: 0.92;
+  transition: opacity 0.5s ease, scale 0.6s cubic-bezier(.22,1,.36,1);
+  pointer-events: none;
+}
+.prail__product {
+  position: absolute; inset-inline-start: 50%; inset-block-end: 0;
+  block-size: 92%; inline-size: auto; max-inline-size: 62%; object-fit: contain; object-position: bottom;
+  translate: -50% 0; transform-origin: 50% 100%; z-index: 1;
+  filter: drop-shadow(0 18px 18px rgb(0 20 60 / 0.28));
+  transition: scale 0.6s cubic-bezier(.22,1,.36,1);
+}
+.prail__card[data-kind="can"] .prail__product { block-size: 66%; max-inline-size: 70%; }
+.prail__card[data-kind="pouch"] .prail__product { block-size: 70%; max-inline-size: 58%; }
+.prail__food { position: absolute; block-size: auto; pointer-events: none; transition: translate 0.6s cubic-bezier(.22,1,.36,1); }
+.prail__food--below { inline-size: 40%; inset-inline-start: 1%; inset-block-end: -9%; z-index: 0; }
+.prail__food--top { inline-size: 38%; inset-inline-end: 3%; inset-block-start: -5%; z-index: 2; }
+.prail__card[data-kind="can"] .prail__food--top,
+.prail__card[data-kind="pouch"] .prail__food--top { inset-block-start: 14%; inset-inline-end: 10%; }
+.prail__card.is-active .prail__halo { opacity: 0.6; scale: 1.05; }
+.prail__card.is-active .prail__product { scale: var(--active-scale); }
+.prail__card.is-active .prail__food--top { translate: 4% -4%; }
+.prail__card.is-active .prail__food--below { translate: -4% 2%; }
+.prail__tag {
+  margin-block-start: clamp(1.75rem, 3vw, 2.75rem);
+  padding: 0.3em 0.75em 0.25em;
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(0.8rem, 0.95vw, 1rem); line-height: 1; letter-spacing: 0.02em;
+  text-transform: uppercase; color: #fff; background: var(--tag-c, var(--tag-naranja));
+}
+.prail__card[data-color="rosa"] { --tag-c: var(--tag-rosa); }
+.prail__card[data-color="rosa"] .prail__tag { color: var(--navy); }
+.prail__card[data-color="azul"] { --tag-c: var(--tag-azul); }
+.prail__card[data-color="morado"] { --tag-c: var(--tag-morado); }
+.prail__card[data-color="naranja"] { --tag-c: var(--tag-naranja); }
+.prail__card[data-color="guinda"] { --tag-c: var(--tag-guinda); }
+.prail__card[data-color="marron"] { --tag-c: var(--tag-marron); }
+.prail__name:not(#_) {
+  margin: 0.6em 0 0;
+  font-family: var(--font-title); font-weight: 400;
+  font-size: clamp(1.375rem, 2.1vw, 2.25rem); line-height: 1.05; letter-spacing: 0.01em;
+  text-align: center; text-transform: uppercase; text-wrap: balance; color: #fff;
+}
+@media (max-width: 47.99em) {
+  .prail { --cw: 72vw; --floor: 64%; }
+  .prail__title { inset-block-start: 10%; font-size: 30vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .prail__sticky { position: relative; }
+  .prail__track { position: relative; inset-block-start: auto; margin-block-start: calc(var(--floor) * 1svh - var(--media-h)); overflow-x: auto; max-inline-size: 100%; scroll-snap-type: x mandatory; }
+  .prail__card { scroll-snap-align: center; }
+  .prail__halo, .prail__product, .prail__food { transition: none; }
+}
+
+/* Entrada (una vez, al llegar a la sección; JS añade .prail--anim y luego .is-in) */
+.prail { --in-dur: 0.75s; --in-ease: cubic-bezier(.22,1,.36,1); --in-pop: cubic-bezier(.34,1.45,.64,1); }
+.prail__title::before {
+  content: attr(data-text);
+  position: absolute; inset: 0; z-index: -1;
+  color: var(--color-navy-900); -webkit-text-fill-color: var(--color-navy-900);
+  opacity: 0;
+}
+.prail--anim .prail__title::before { opacity: 1; }
+.prail--anim.is-in .prail__title::before { opacity: 0; transition: opacity 1s ease 1.4s; }
+/* Piso azul: ya está a media altura al llegar; al llegar se completa hacia arriba */
+.prail--anim .prail__stripes span:nth-child(3) { clip-path: inset(50% 0 0 0); }
+.prail--anim.is-in .prail__stripes span:nth-child(3) { clip-path: inset(0 0 0 0); transition: clip-path 0.8s cubic-bezier(.65,0,.25,1); }
+.prail--anim .prail__stripes span:nth-child(-n+2) { clip-path: inset(0 100% 0 0); }
+/* se dibujan de izquierda a derecha a lo ancho de la pantalla (el carril mide varias pantallas) */
+.prail--anim.is-in .prail__stripes span:nth-child(-n+2) { clip-path: inset(0 calc(100% - 100vw) 0 0); transition: clip-path 0.9s cubic-bezier(.65,0,.25,1) 0.45s; }
+.prail--anim.is-done .prail__stripes span:nth-child(-n+2) { clip-path: none; transition: none; }
+.prail--anim.is-in .prail__stripes span:nth-child(1) { transition-delay: 0.58s; }
+.prail--anim .prail__product { transform: scale(0); }
+.prail--anim.is-in .prail__product { transform: none; transition: transform 0.85s cubic-bezier(.34,1.35,.64,1) calc(0.55s + var(--i, 0) * 0.1s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim .prail__food { transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.4); opacity: 0; }
+.prail__food--below { --fx: 28%; --fy: -22%; }
+.prail__food--top { --fx: -28%; --fy: 22%; }
+.prail--anim.is-in .prail__food { transform: none; opacity: 1; transition: transform 0.7s cubic-bezier(.34,1.3,.64,1) calc(1.0s + var(--i, 0) * 0.12s), opacity 0.3s ease calc(1.0s + var(--i, 0) * 0.1s), translate 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim .prail__tag, .prail--anim .prail__name { opacity: 0; translate: 0 0.6em; }
+.prail--anim.is-in .prail__tag, .prail--anim.is-in .prail__name { opacity: 1; translate: 0 0; transition: opacity 0.4s ease calc(1.1s + var(--i, 0) * 0.12s), translate 0.6s var(--in-ease) calc(1.1s + var(--i, 0) * 0.12s); }
+.prail--anim .prail__halo { opacity: 0; }
+.prail--anim.is-in .prail__halo { transition: opacity 0.8s ease calc(0.9s + var(--i, 0) * 0.12s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim.is-in .prail__card:not(.is-active) .prail__halo { opacity: 0.32; }
+.prail--anim.is-in .prail__card.is-active .prail__halo { opacity: 0.6; }
+
+
+/* Entrada mínima: productos ya visibles, solo un leve asentamiento (rápido, sin escala 0) */
+.prail--anim .prail__product { transform: translateY(14px) scale(0.96); }
+.prail--anim.is-in .prail__product { transform: none; transition: transform 0.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 0.05s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+.prail--anim .prail__food { transform: translate(calc(var(--fx, 0) * 0.25), calc(var(--fy, 0) * 0.25)); opacity: 1; }
+.prail--anim.is-in .prail__food { transition: transform 0.5s cubic-bezier(.22,1,.36,1) calc(0.1s + var(--i, 0) * 0.05s); }
+.prail--anim .prail__tag, .prail--anim .prail__name { opacity: 1; translate: 0 0.25em; }
+.prail--anim.is-in .prail__tag, .prail--anim.is-in .prail__name { transition: translate 0.45s cubic-bezier(.22,1,.36,1) calc(var(--i, 0) * 0.05s); }
+.prail--anim .prail__halo { opacity: 0.32; }
+.prail--anim.is-in .prail__halo { transition: scale 0.6s cubic-bezier(.22,1,.36,1); }
+/* Título y productos más abajo */
+.prail__title { inset-block-start: 9%; }
+.prail { --floor: 76%; }
+@media (max-width: 47.99em) {
+  .prail { --floor: 70%; }
+  .prail__title { inset-block-start: 16%; }
+}
+
+/* Las 2 líneas delgadas = barra de progreso: arrancan en 0 y crecen con el avance, la 1 más rápida que la 2 */
+.prail__stripes span:nth-child(1),
+.prail--anim .prail__stripes span:nth-child(1),
+.prail--anim.is-in .prail__stripes span:nth-child(1),
+.prail--anim.is-done .prail__stripes span:nth-child(1) { clip-path: inset(0 calc(100% - var(--prail-rv1, 0px)) 0 0); transition: none; }
+.prail__stripes span:nth-child(2),
+.prail--anim .prail__stripes span:nth-child(2),
+.prail--anim.is-in .prail__stripes span:nth-child(2),
+.prail--anim.is-done .prail__stripes span:nth-child(2) { clip-path: inset(0 calc(100% - var(--prail-rv2, 0px)) 0 0); transition: none; }
+@media (prefers-reduced-motion: reduce) { .prail__stripes span:nth-child(-n+2) { clip-path: none !important; } }
+
+/* Líneas delgadas sólidas (sin transparencia) */
+.prail__stripes span:nth-child(1) { background: #0E2F6B; opacity: 1; }
+.prail__stripes span:nth-child(2) { background: #0E2F6B; opacity: 1; }
+
+/* Entrada de las bolsas más visible: suben y crecen con un pequeño rebote, sin desaparecer nunca */
+.prail--anim .prail__product { transform: translateY(48px) scale(0.82); }
+.prail--anim.is-in .prail__product { transform: none; transition: transform 0.8s cubic-bezier(.34,1.45,.64,1) calc(0.15s + var(--i, 0) * 0.09s), scale 0.6s cubic-bezier(.22,1,.36,1); }
+
+/* Cadena: "Productos" pierde su azul fuerte a la vez que entran las bolsas (mismo arranque y ritmo) */
+.prail--anim.is-in .prail__title::before { opacity: 0; transition: opacity 0.9s cubic-bezier(.4,0,.2,1) 0.15s; }
+
+/* Descripción + "Comprar": destacan en la card del centro; atenuados en las laterales */
+.prail__desc {
+  margin: .5rem auto 0; max-inline-size: 22ch; text-align: center;
+  font-family: var(--font-body); font-size: clamp(.875rem, .95vw, 1rem); line-height: 1.45; color: rgb(255 255 255 / .9);
+  text-wrap: pretty;
+}
+.prail__buy { margin: 1.1rem auto 0; }
+.prail__desc, .prail__buy { transition: opacity .35s ease, translate .45s cubic-bezier(.22,1,.36,1); }
+.prail__card:not(.is-active) :is(.prail__desc, .prail__buy) { opacity: .35; translate: 0 6px; }
+.prail__card:not(.is-active) .prail__buy { pointer-events: none; }
+.prail__card:not(.is-active) { cursor: pointer; }
+.prail__card { display: flex; flex-direction: column; align-items: center; }
+@media (max-width: 47.99em) { .prail__desc { font-size: .875rem; max-inline-size: 24ch; } }
+
+/* Con descripción + "Comprar" bajo el nombre, el piso sube para que todo entre en la pantalla (incluso 1280×720 / 540 de alto) */
+.prail { --floor: min(64%, calc(100% - 15.5rem)); }
+.prail__desc { margin-block-start: .35rem; }
+.prail__buy { margin-block-start: .75rem; }
+@media (max-height: 600px) {
+  .prail__desc { -webkit-line-clamp: 3; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+}
+@media (max-width: 47.99em) { .prail { --floor: min(60%, calc(100% - 15rem)); } }
+
+/* Descripción más ancha: 3 líneas en vez de 4 */
+.prail__desc { max-inline-size: min(var(--cw), 30ch); }
+
+/* "Comprar": botón secundario compacto, sin sello giratorio (no compite con el CTA principal) */
+.prail__buy.btn {
+  --btn-h: auto; min-block-size: 0; padding: .55rem 1.25rem; border-radius: 999px;
+  font-family: var(--font-display); font-size: .9375rem; line-height: 1; letter-spacing: .04em; text-transform: uppercase;
+  background: #fff; color: var(--color-navy-900); box-shadow: 0 4px 12px rgb(0 15 40 / .25);
+}
+.prail__buy.btn::before, .prail__buy.btn::after { content: none; display: none; }
+@media (hover: hover) { .prail__buy.btn:hover { background: #9FF1FA; color: var(--color-navy-900); scale: 1.04; rotate: 0deg; } }
+.prail__desc { max-inline-size: min(var(--cw), 26ch); -webkit-line-clamp: 2; display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* "Comprar": un poco más grande y del color de la etiqueta de cada producto */
+.prail__buy.btn { padding: .8rem 1.75rem; font-size: 1.125rem; border-radius: 4px; background: var(--tag-c, var(--tag-naranja)); color: #fff; }
+.prail__card[data-color="rosa"] .prail__buy.btn { color: var(--navy); }
+@media (hover: hover) { .prail__buy.btn:hover { background: color-mix(in oklab, var(--tag-c, var(--tag-naranja)) 85%, #000); color: #fff; } }
+/* Productos ligeramente más pequeños para ganar alto */
+.prail { --media-h: calc(var(--cw) * 0.86); }
+
+/* Borde del "Comprar": mismo tono que el botón, más claro (sin borde blanco) */
+.prail__buy.btn { border: 0; box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--tag-c, var(--tag-naranja)) 55%, #fff), 0 4px 12px rgb(0 15 40 / .25); }
+
+/* Todas las cards con descripción y "Comprar" activos (sin atenuar) */
+.prail__card:not(.is-active) :is(.prail__desc, .prail__buy) { opacity: 1; translate: 0 0; }
+.prail__card:not(.is-active) .prail__buy { pointer-events: auto; }
+
+/* Sin líneas de progreso */
+.prail__stripes span:nth-child(-n+2) { display: none !important; }
+/* Productos y título de fondo un poco más arriba */
+.prail { --floor: min(58%, calc(100% - 16rem)); }
+.prail__title { inset-block-start: 5%; }
+@media (max-width: 47.99em) {
+  .prail { --floor: min(55%, calc(100% - 15.5rem)); }
+  .prail__title { inset-block-start: 11%; }
+}
+/* Descripción siempre en 2 líneas (mismo alto en todas las cards) */
+.prail__desc { max-inline-size: min(var(--cw), 22ch); line-height: 1.45; min-block-size: calc(2em * 1.45); -webkit-line-clamp: 2; }
+
+/* Piso un poco más abajo (entre el 58% anterior y el 64% original) */
+.prail { --floor: min(61%, calc(100% - 15.75rem)); }
+@media (max-width: 47.99em) { .prail { --floor: min(57.5%, calc(100% - 15.25rem)); } }
+/* Alimentos alrededor de cada producto: aparecen según la card se acerca al centro (--near 0→1 por JS) */
+.prail__card .prail__food {
+  opacity: var(--near, 0);
+  scale: calc(0.55 + 0.45 * var(--near, 0));
+  translate: calc((1 - var(--near, 0)) * var(--fx-dir, 0) * 24px) calc((1 - var(--near, 0)) * 18px);
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) { .prail__card .prail__food { opacity: 1; scale: 1; translate: 0 0; } }
+
+/* Alimentos ligados al avance: gana sobre las reglas de entrada (.prail--anim / .is-in / .is-done) */
+.prail .prail__track .prail__card .prail__food,
+.prail.prail--anim.is-in .prail__card .prail__food,
+.prail.prail--anim.is-done .prail__card .prail__food {
+  opacity: var(--near, 0);
+  scale: calc(0.55 + 0.45 * var(--near, 0));
+  translate: calc((1 - var(--near, 0)) * var(--fx-dir, 0) * 24px) calc((1 - var(--near, 0)) * 18px);
+  transform: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prail .prail__track .prail__card .prail__food,
+  .prail.prail--anim.is-in .prail__card .prail__food,
+  .prail.prail--anim.is-done .prail__card .prail__food { opacity: 1; scale: 1; translate: 0 0; }
+}
+
+/* "Comprar" dorado en todas las cards (mismo dorado del CTA, sin sello) */
+.prail .prail__card .prail__buy.btn {
+  background: linear-gradient(160deg, #FFF0B3 0%, #F7CF5A 22%, #D9A21F 48%, #F9D86A 70%, #B8860B 100%);
+  color: #00326E; text-shadow: 0 1px 0 rgb(255 240 190 / .6);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.8), inset 0 -2px 0 rgba(120,75,0,.35), inset 0 0 0 1px rgba(150,100,10,.45), 0 4px 10px rgba(60,35,0,.18);
+}
+@media (hover: hover) { .prail .prail__card .prail__buy.btn:hover { background: linear-gradient(160deg, #FFF4C4 0%, #F9D76E 22%, #E0AC2C 48%, #FBDF80 70%, #C3921A 100%); color: #00326E; } }
+/* Etiquetas un poco más redondeadas */
+.prail__tag { border-radius: 8px; }
+
+/* "Comprar" crece junto con el producto activo */
+.prail .prail__card .prail__buy.btn { transition: scale .5s cubic-bezier(.22,1,.36,1), opacity .35s ease, translate .45s cubic-bezier(.22,1,.36,1); }
+.prail .prail__card.is-active .prail__buy.btn { scale: 1.08; }
+/* Etiquetas: radio más sutil */
+.prail__tag { border-radius: 5px; }
+
+/* Etiqueta: radio 2px (como el ajuste de Gatitos) en todas */
+.prail__tag { border-radius: 2px !important; }
+/* Etiqueta, nombre y descripción con el mismo espaciado; "Comprar" más separado del grupo */
+.prail .prail__card .prail__name { margin-block-start: .625rem; }
+.prail .prail__card .prail__desc { margin-block-start: .625rem; }
+.prail .prail__card .prail__buy { margin-block-start: 1.375rem; }
+
+/* Descripción más ancha y nunca oculta (2 líneas de alto mínimo) */
+.prail .prail__card .prail__desc { max-inline-size: min(var(--cw), 30ch); display: block; -webkit-line-clamp: unset; overflow: visible; }
+/* "N sabores" bajo la etiqueta */
+.prail__flavors {
+  display: inline-block; margin-block-start: .5rem; padding: .25rem .6rem; border-radius: 2px;
+  font-family: var(--font-body); font-size: .8125rem; line-height: 1; letter-spacing: .02em; color: #fff;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .55);
+}
+
+/* Etiquetas en A2 Beckett Light con un mínimo de interletrado */
+.prail .prail__card .prail__tag { font-family: 'A2 Beckett', var(--font-display); font-weight: 300; letter-spacing: 0.05em; }
+
+/* Piso de Productos con el mismo azul exacto del plato (transición sin línea) */
+.prail__stripes span:nth-child(3) { background: var(--color-navy-900); }
+
+/* Productos por encima en el punto de unión (para el puntero), sin tapar el plato */
+.prail { isolation: isolate; }
+.prail__track { z-index: 5; }
+.prail__card .prail__buy { position: relative; z-index: 2; }
+
+/* Productos queda por encima de la sección del plato en la unión: el fundido ya no oscurece las cards */
+@media (max-width: 47.99em) { .prail { position: relative; z-index: 4; } }

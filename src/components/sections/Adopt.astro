@@ -1,0 +1,32 @@
+---
+import Icon from '../ui/Icon.astro';
+import '../../styles/sections/adopt-v2.css';
+import { adoptPartner } from '../../data/site.js';
+/** 12 · Adopta (v2). Assets en public/adopta/. Versión anterior en _archive/adopt-v1. */
+const ADOPT_URL = adoptPartner.adoptUrl;
+---
+<section id="adopta" class="adopt" aria-labelledby="adopt-title" data-adopt>
+  <div class="adopt__inner">
+    <figure class="adopt__photo">
+      <div class="adopt__frame">
+        <img class="adopt__room" src="/adopta/sala.webp" width="1300" height="1257" alt="Gatito atigrado estirando la pata hacia una mano que lo recibe, en una sala con camita y rascador" loading="lazy" decoding="async">
+        <img class="adopt__room adopt__room--empty" src="/adopta/sala-vacia.webp" width="1300" height="1260" alt="" aria-hidden="true" loading="lazy" decoding="async">
+        <img class="adopt__hand" src="/adopta/mano.webp" width="1000" height="939" alt="" aria-hidden="true" loading="lazy" decoding="async">
+      </div>
+      <img class="adopt__cat" src="/adopta/gatito.webp" width="1000" height="1147" alt="" aria-hidden="true" loading="lazy" decoding="async">
+    </figure>
+    <div class="adopt__content">
+      <span class="adopt__sticker" aria-hidden="true"><span class="adopt__sticker-base"></span><span class="adopt__ring"><Icon name="sticker-texto-circular" /><Icon name="sticker-arco" /></span><Icon name="sticker-casa" class="adopt__sticker-house" /></span>
+      <p class="adopt__eyebrow">Uno es ninguno <img class="adopt__hearts" src="/adopta/corazones.webp" width="120" height="120" alt="" aria-hidden="true"></p>
+      <h2 id="adopt-title" class="adopt__title"><span class="adopt__line">Dale un hogar,</span><span class="adopt__line adopt__line--accent">nutre un vínculo</span></h2>
+      <p class="adopt__text">Miles de gatos esperan una familia. Junto a nuestro aliado de adopciones te ayudamos a encontrar a tu nuevo compañero y a cuidarlo desde el primer día.</p>
+      <a class="btn btn--dark adopt__cta" href={ADOPT_URL} target="_blank" rel="noopener">Quiero adoptar<span class="btn__icon"><Icon name="icono-flecha-derecha" /></span><span class="visually-hidden"> (se abre en una pestaña nueva)</span></a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initAdopt } from '../../scripts/adopt.js';
+  initAdopt();
+</script>
+

@@ -1,0 +1,26 @@
+---
+import Icon from '../ui/Icon.astro';
+import '../../styles/sections/nutrition-band.css';
+
+// Marquee B · Tipos de alimento
+const items = [
+  { label: 'Alimento seco', icon: 'icono-alimento-seco' },
+  { label: 'Paté', icon: 'icono-alimento-humedo' },
+  { label: 'Trocitos en salsa', icon: 'icono-coccion-al-vapor' },
+  { label: 'Filetitos en salsa', icon: 'icono-alimento-humedo' },
+];
+const repeats = 8; // ≥ 100vw + recorrido en pantallas grandes
+const star = '<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M100.0 0.0L116.4 17.6L138.3 7.6L146.7 30.2L170.7 29.3L169.8 53.3L192.4 61.7L182.4 83.6L200.0 100.0L182.4 116.4L192.4 138.3L169.8 146.7L170.7 170.7L146.7 169.8L138.3 192.4L116.4 182.4L100.0 200.0L83.6 182.4L61.7 192.4L53.3 169.8L29.3 170.7L30.2 146.7L7.6 138.3L17.6 116.4L0.0 100.0L17.6 83.6L7.6 61.7L30.2 53.3L29.3 29.3L53.3 30.2L61.7 7.6L83.6 17.6Z" fill="currentColor"></path></svg>';
+---
+<div class="band band--types">
+  <p class="visually-hidden">{items.map((i) => i.label).join(', ')}</p>
+  <div class="band__track" aria-hidden="true">
+    {Array.from({ length: repeats }, () => items.map((item) => (
+      <>
+        <span class="band__item"><Icon name={item.icon} class={`band__ico band__ico--${item.icon}`} /><span class="band__text">{item.label}</span></span>
+        <span class="band__sun" set:html={star} />
+      </>
+    )))}
+  </div>
+</div>
+

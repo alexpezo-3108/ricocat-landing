@@ -1,17 +1,30 @@
-# Ricocat · Landing (deploy)
+# Ricocat — Landing
 
-Sitio estático, sin build. Listo para Vercel.
+Astro 100% estático + CSS nativo.
 
-## Publicar
-1. Sube esta carpeta (`deploy/`) a un repositorio o arrástrala en vercel.com/new.
-2. Framework preset: **Other**. Build command: vacío. Output directory: `.` (raíz).
+```
+npm install
+npm run dev      # desarrollo
+npm run build    # salida estática en dist/
+```
 
-## Estructura
-- `index.html` — la landing.
-- `support.js`, `image-slot.js` — runtime de la página.
-- `src/` — lógica (animaciones, tienda, panel "Dónde comprar", plato).
-- `data/ricocat-links-v3.json` — **único lugar con los links de compra**. Editar solo este archivo para actualizarlos.
-- `assets/` — imágenes. `assets/bowl-v6/` es la secuencia del plato (860 px escritorio, `m/` 560 px celular, `crops.json` con el recorte de cada cuadro).
+- Tokens (color, tipo, espacio, motion): `src/styles/tokens.css`
+- Keyframes y reduced-motion: `src/styles/motion.css`
+- Contenido (links, beneficios, intervalo del carrusel): `src/data/site.js`
+- Secciones: `src/components/sections/` · UI reutilizable: `src/components/ui/`
+- Imágenes: `src/assets/images/` (Astro genera AVIF/WebP responsive) · SVG: `src/assets/svg/`
+- `Ricocat Hero Preview.dc.html` es solo una vista previa de diseño (usa los mismos CSS/JS); no forma parte del build.
 
-## Caché
-`vercel.json`: secuencia del plato inmutable (1 año, se versiona con `?v=`), resto de imágenes 7 días, links sin caché.
+## Publicar la muestra (Vercel)
+
+1. Subir el proyecto a un repositorio de GitHub (con `package-lock.json`: se genera con `npm install`).
+2. En Vercel: **Add New… → Project** e importar el repositorio. Vercel detecta Astro; no hace falta cambiar nada (`vercel.json` ya fija build `npm run build` y salida `dist`).
+3. **Deploy**. Copiar la URL asignada (ej. `ricocat-muestra.vercel.app`) en `SITE_URL` (`src/data/site.js`) y en `site` (`astro.config.mjs`), y hacer push para volver a publicar.
+
+La muestra sale con `noindex, nofollow` y un `robots.txt` que bloquea la indexación (`IS_PREVIEW = true`).
+
+### Para el lanzamiento real
+- Conectar el dominio final en Vercel y ponerlo en `SITE_URL` y en `site`.
+- `src/data/site.js`: `IS_PREVIEW = false`.
+- `public/`: agregar `og-image.jpg` (1200×630) y `favicon.svg` del cliente.
+- Hacer push para volver a publicar.
